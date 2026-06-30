@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Plant Level 2 C002 — Movie Slideshow: Mother Nature Muzzie</title>
+<style>
+:root { --green:#9cff57; --cyan:#4be8ff; --gold:#ffe89a; --bg:#061018; --panel:rgba(5,18,28,.78); --line:rgba(120,255,160,.35); }
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; font-family:Arial, Helvetica, sans-serif; color:#eefbe9; background:#03070b; overflow:hidden; }
+.app { display:grid; grid-template-columns:260px 1fr; height:100vh; background:radial-gradient(circle at top, #163b2a, #03070b 70%); }
+.sidebar { border-right:1px solid var(--line); background:rgba(0,0,0,.42); padding:14px; overflow:auto; }
+.brand { font-size:14px; color:var(--green); letter-spacing:2px; font-weight:800; margin-bottom:6px; }
+.brand small { display:block; color:#d9f9c5; letter-spacing:1px; font-weight:400; margin-top:4px }
+.scene-list { margin-top:12px; display:grid; gap:4px }
+.scene-btn { width:100%; border:1px solid transparent; background:rgba(255,255,255,.04); color:#dff6dc; text-align:left; padding:7px 8px; border-radius:8px; cursor:pointer; font-size:12px; }
+.scene-btn.active { border-color:var(--green); color:#101b10; background:linear-gradient(90deg,var(--green),#d4ff85); font-weight:bold; }
+.stage-wrap { display:grid; grid-template-rows:auto 1fr auto; min-width:0; }
+.topbar { height:70px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; border-bottom:1px solid rgba(120,220,255,.25); background:rgba(0,0,0,.35); }
+.logo { font-size:28px; color:var(--green); font-weight:900; letter-spacing:3px; }
+.logo span { color:#fff7c5; font-size:18px; }
+.timebox { text-align:right; font-size:12px; color:#fff0a5 }
+.stage { position:relative; margin:0; overflow:hidden; background:#071117; }
+.bg { position:absolute; inset:0; transition:background 800ms ease, filter 800ms ease; }
+.bg:before { content:""; position:absolute; inset:-20%; background:radial-gradient(circle at 15% 20%, rgba(156,255,87,.25), transparent 25%), radial-gradient(circle at 80% 10%, rgba(75,232,255,.20), transparent 25%), radial-gradient(circle at 50% 80%, rgba(255,232,154,.16), transparent 32%); animation:drift 12s linear infinite alternate; }
+@keyframes drift { from { transform:translateX(-20px) rotate(-2deg)} to { transform:translateX(20px) rotate(2deg)} }
+.bg.green { background:linear-gradient(120deg,#07130d,#13371e 45%,#082032); }
+.bg.night { background:linear-gradient(120deg,#03070c,#071525 50%,#102004); }
+.bg.entry { background:linear-gradient(135deg,#0e1b16,#2b4b2d 45%,#0f3850); }
+.bg.path { background:linear-gradient(135deg,#0b2212,#325b27 45%,#2b1e0c); }
+.bg.seed { background:linear-gradient(140deg,#122209,#1b5126,#043d52); }
+.bg.data,.bg.source,.bg.stream { background:linear-gradient(120deg,#05182a,#092d42 45%,#0b3d2b); }
+.bg.cabinet,.bg.cabinetOpen,.bg.drag { background:linear-gradient(120deg,#281808,#1f3b1a 50%,#062b36); }
+.bg.web { background:linear-gradient(120deg,#071018,#102845,#082b1d); }
+.bg.vr,.bg.map,.bg.movie { background:linear-gradient(120deg,#030b18,#0e3a65,#0e2e20); }
+.bg.finance,.bg.report { background:linear-gradient(120deg,#141114,#2a2545,#183a21); }
+.bg.risk,.bg.exception,.bg.defect { background:linear-gradient(120deg,#1b0b0d,#3b2114,#15351d); }
+.bg.future,.bg.next,.bg.wrap { background:linear-gradient(120deg,#112018,#17394a,#342a08); }
+.greenhouse { position:absolute; inset:40px 40px 110px 40px; border:1px solid rgba(120,255,160,.28); border-radius:28px; background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.18)); box-shadow:0 0 60px rgba(75,232,255,.18) inset; overflow:hidden; }
+.greenhouse:before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(75deg, transparent 0 70px, rgba(200,255,240,.13) 72px 74px), repeating-linear-gradient(-75deg, transparent 0 90px, rgba(200,255,240,.10) 92px 94px); opacity:.7; }
+.pathway { position:absolute; left:36%; bottom:-20px; width:30%; height:75%; background:linear-gradient(180deg,rgba(255,244,188,.35),rgba(90,52,20,.5)); clip-path:polygon(40% 0,60% 0,100% 100%,0 100%); border-radius:50% 50% 0 0; }
+.plant { position:absolute; bottom:0; width:90px; height:150px; filter:drop-shadow(0 10px 12px rgba(0,0,0,.4)); }
+.plant:before,.plant:after { content:""; position:absolute; bottom:0; left:40px; width:13px; height:115px; background:#74c44d; border-radius:20px; }
+.plant:after { width:70px; height:38px; left:10px; bottom:55px; background:#66df76; border-radius:100% 0 100% 0; transform:rotate(-25deg); box-shadow:45px -25px 0 #41bc5e; }
+.p1 { left:5%; } .p2 { right:6%; transform:scale(1.2)} .p3 { left:74%; transform:scale(.8)}
+.muzzie { position:absolute; left:7%; bottom:128px; width:260px; height:470px; z-index:10; transition:transform 900ms ease, left 900ms ease, bottom 900ms ease; animation:floatMuzzie 5s ease-in-out infinite; filter:drop-shadow(0 0 28px rgba(156,255,87,.35)); }
+.scene-drag .muzzie { left:18%; bottom:145px; transform:translateX(40px) scale(1.02); }
+.scene-web .muzzie { left:10%; bottom:155px; transform:translateX(80px) scale(1.03); }
+.muzzie:before { content:""; position:absolute; left:18px; top:4px; width:225px; height:225px; border-radius:50%; background:radial-gradient(circle,rgba(215,255,194,.35),rgba(93,240,199,.12) 45%,transparent 72%); animation:auraPulse 4s ease-in-out infinite; }
+.muzzie:after { content:""; position:absolute; left:82px; top:5px; width:95px; height:42px; border-radius:50% 50% 0 0; background:linear-gradient(90deg,#9cff57,#ffe89a,#5df0c7); clip-path:polygon(0 100%,15% 20%,30% 100%,48% 0,67% 100%,84% 20%,100% 100%); opacity:.9; }
+.hair { position:absolute; left:48px; top:32px; width:145px; height:190px; background:linear-gradient(160deg,#214d30,#5c8d3a,#2a160d); border-radius:75px 75px 65px 65px; box-shadow:-26px 35px 0 #17351c, 24px 34px 0 #356927, 0 0 28px rgba(156,255,87,.22); }
+.face { position:absolute; left:76px; top:65px; width:100px; height:118px; background:#c68663; border-radius:48% 48% 45% 45%; box-shadow:inset 0 -10px 0 rgba(100,40,20,.15),0 0 18px rgba(255,232,154,.18); }
+.eye { position:absolute; top:98px; width:13px; height:13px; background:#101010; border-radius:50%; z-index:3 } .e1 { left:94px } .e2 { left:134px }
+.smile { position:absolute; left:106px; top:132px; width:44px; height:20px; border-bottom:4px solid #5a271d; border-radius:0 0 50px 50px; z-index:3 }
+.neck { position:absolute; left:106px; top:155px; width:32px; height:38px; background:#b97858; }
+.body { position:absolute; left:48px; top:195px; width:150px; height:190px; background:linear-gradient(160deg,#244c2b,#6fae45,#8a6335); border:2px solid rgba(255,255,255,.25); border-radius:45px 45px 80px 80px; box-shadow:inset 0 0 24px rgba(255,255,255,.1); }
+.body:before { content:""; position:absolute; left:-18px; top:55px; width:190px; height:70px; background:linear-gradient(90deg,rgba(156,255,87,.35),rgba(93,240,199,.2)); border-radius:100% 0 100% 0; transform:rotate(-18deg); }
+.badge { position:absolute; left:82px; top:246px; background:#d7ffc2; color:#173a18; border-radius:999px; padding:5px 8px; font-size:11px; font-weight:bold; }
+.arm { position:absolute; top:205px; width:92px; height:25px; background:#b97858; border-radius:20px; transform-origin:left center; }
+.arm.left { left:24px; transform:rotate(30deg); }
+.arm.right { left:156px; transform:rotate(-22deg); }
+.hand { position:absolute; right:-10px; top:-5px; width:30px; height:30px; background:#c68663; border-radius:50%; }
+.legs { position:absolute; left:70px; top:354px; width:112px; height:92px; background:linear-gradient(180deg,rgba(156,255,87,.55),rgba(36,76,43,.05)); clip-path:polygon(20% 0,80% 0,100% 100%,0 100%); border-radius:0 0 50% 50%; opacity:.9; }
+.speech { position:absolute; left:215px; bottom:360px; width:270px; z-index:11; background:#f6ffe9; color:#17351c; border:3px solid #7cff70; border-radius:20px; padding:16px; font-weight:700; box-shadow:0 8px 18px rgba(0,0,0,.3); }
+.speech:after { content:""; position:absolute; left:-20px; bottom:28px; border:12px solid transparent; border-right-color:#f6ffe9; }
+.holo { position:absolute; right:7%; top:90px; width:44%; min-height:300px; border:1px solid rgba(75,232,255,.7); border-radius:18px; background:rgba(0,25,35,.62); box-shadow:0 0 35px rgba(75,232,255,.22), inset 0 0 30px rgba(75,232,255,.14); padding:24px; z-index:6; }
+.holo h1 { margin:0; font-size:34px; color:var(--cyan); letter-spacing:2px; }
+.holo p { line-height:1.45; color:#e9fff7; font-size:18px; }
+.gridcards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+.card { border:1px solid rgba(120,255,160,.4); background:rgba(10,80,80,.25); padding:13px; border-radius:12px; min-height:58px; }
+.cabinet { position:absolute; left:42%; bottom:130px; width:210px; height:260px; z-index:8; transform:translateX(0); transition:transform 650ms ease; }
+.scene-drag .cabinet { transform:translateX(300px) rotate(2deg); }
+.cabinet .top { height:38px; background:#8a5a2e; border-radius:12px 12px 4px 4px; border:2px solid #d9b06c; text-align:center; font-weight:900; color:#fff4be; padding-top:8px; letter-spacing:1px; }
+.drawer { height:52px; background:linear-gradient(180deg,#6a3e1e,#3a2211); border:2px solid #d9b06c; margin-top:5px; border-radius:6px; position:relative; }
+.drawer:after { content:""; position:absolute; left:84px; top:18px; width:40px; height:10px; border-radius:20px; background:#f9d98a; }
+.webpage { position:absolute; right:8%; bottom:120px; width:420px; height:270px; background:#f8fbff; color:#14213d; border-radius:18px; z-index:7; box-shadow:0 18px 40px rgba(0,0,0,.45); overflow:hidden; border:4px solid #4be8ff; }
+.webpage .bar { height:36px; background:#162a40; color:#dfffff; padding:9px 14px; font-weight:bold; }
+.webpage .canvas { padding:18px; }
+.webblock { height:42px; background:#dff8e0; border:2px dashed #24a052; border-radius:10px; margin:10px 0; padding:10px; font-weight:bold; }
+.pointer { position:absolute; right:43%; top:180px; width:120px; height:70px; border-top:8px solid #ffe89a; transform:rotate(-25deg); z-index:12; opacity:.95; }
+.pointer:after { content:""; position:absolute; right:-8px; top:-16px; border:16px solid transparent; border-left-color:#ffe89a; }
+.titlebox { position:absolute; left:34px; top:28px; z-index:9; max-width:47%; }
+.titlebox h2 { margin:0; color:#fff6b5; font-size:34px; text-shadow:0 2px 8px #000; }
+.titlebox p { font-size:18px; margin-top:8px; color:#edffea; }
+.status { position:absolute; right:28px; top:28px; z-index:9; background:rgba(0,0,0,.5); border:1px solid rgba(156,255,87,.45); border-radius:14px; padding:14px; min-width:180px; }
+.footer { height:112px; display:grid; grid-template-columns:180px 1fr 180px; gap:18px; align-items:center; padding:12px 20px; background:rgba(0,0,0,.55); border-top:1px solid rgba(120,220,255,.25); }
+button { border:1px solid rgba(156,255,87,.45); background:rgba(44,94,36,.75); color:#dfffbd; padding:14px 18px; border-radius:10px; cursor:pointer; font-weight:900; letter-spacing:1px; }
+button:hover { filter:brightness(1.2); }
+.controls { display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; }
+input[type=range] { width:180px; }
+.audioBox { position:absolute; left:30px; bottom:128px; z-index:20; background:rgba(0,0,0,.55); border:1px solid rgba(75,232,255,.45); border-radius:12px; padding:10px; max-width:370px; }
+.audioBox label { color:#fff7b0; font-size:12px; display:block; margin-bottom:6px; }
+.audioBox button { padding:8px 10px; margin:4px 4px 0 0; font-size:12px; }
+.audioBox audio { width:330px; margin-top:7px; display:block; }
+.thumbbar { display:flex; gap:8px; overflow:hidden; }
+.thumb { width:54px; height:38px; border:1px solid rgba(255,255,255,.28); border-radius:7px; display:grid; place-items:center; color:#fff; font-weight:bold; background:rgba(255,255,255,.08); cursor:pointer; font-size:12px; }
+.thumb.active { background:var(--green); color:#111; }
+@media(max-width:900px) { .app { grid-template-columns:1fr } .sidebar { display:none } .logo {font-size:20px} .holo{right:3%; width:55%; transform:scale(.88); transform-origin:top right} .muzzie{left:-25px; transform:scale(.75); transform-origin:bottom left} .speech{left:140px; width:210px; font-size:13px} .footer{grid-template-columns:1fr; height:170px} }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">THE PLANT · LEVEL 2 C002 <small>Movie Slideshow — Mother Nature Muzzie</small></div>
+    <button style="width:100%" onclick="toggleAuto()">▶ / ❚❚ AUTO PLAY</button>
+    <div class="scene-list" id="sceneList"></div>
+  </aside>
+  <main class="stage-wrap">
+    <header class="topbar"><div class="logo">🌿 THE PLANT <span>— VR GREENHOUSE PRODUCT MOVIE</span></div><div class="timebox">NYC TIME<br><b id="clock"></b><br>Jun 30, 2026</div></header>
+    <section class="stage" id="stage">
+      <div id="bg" class="bg green"></div>
+      <div class="greenhouse"><div class="pathway"></div><div class="plant p1"></div><div class="plant p2"></div><div class="plant p3"></div></div>
+      <div class="titlebox"><h2 id="sceneTitle"></h2><p id="sceneSub"></p></div>
+      <div class="status"><b>PLANT STATUS</b><br><br>Scenes: <span id="sceneNumber">1</span>/50<br>Mode: Movie Demo<br>Guide: Mother Nature Muzzie<br><span style="color:#9cff57">Everything is growing.</span></div>
+      <div class="muzzie" aria-label="Muzzie woman guide">
+        <div class="hair"></div><div class="face"></div><div class="eye e1"></div><div class="eye e2"></div><div class="smile"></div><div class="neck"></div><div class="body"></div><div class="badge">MUZZIE</div><div class="arm left"><div class="hand"></div></div><div class="arm right"><div class="hand"></div></div><div class="legs"></div>
+      </div>
+      <div class="speech" id="speech">Hi Bud — I’m Mother Nature Muzzie. Let’s grow this.</div>
+      <div class="cabinet" id="cabinet"><div class="top">DATASTORE</div><div class="drawer"></div><div class="drawer"></div><div class="drawer"></div><div class="drawer"></div></div>
+      <div class="webpage" id="webpage"><div class="bar">webpage-builder.html</div><div class="canvas"><b>Plant Product Page</b><div class="webblock">Drop DATASTORE here</div><div class="webblock">Generate dashboard</div><div class="webblock">Connect reports + lessons</div></div></div>
+      <div class="pointer" id="pointer"></div>
+      <div class="holo" id="holo"><h1>THE PLANT VR</h1><p id="holoText">A guided greenhouse where data becomes a product experience.</p><div class="gridcards"><div class="card">Projects</div><div class="card">Data</div><div class="card">Reports</div><div class="card">Risks</div><div class="card">Lessons</div><div class="card">AI Help</div></div></div>
+      <div class="audioBox"><label>Audio: no file needed for demo. Use browser narration.</label><button onclick="speakScene()">▶ Narrate Scene</button><button onclick="speechSynthesis.cancel()">■ Stop</button><div style="font-size:12px;color:#dff;margin-top:6px">Autoplay is set to 5 seconds so people can read each scene.</div></div>
+    </section>
+    <footer class="footer"><button onclick="prevScene()">◀ PREVIOUS</button><div class="controls"><button onclick="toggleAuto()" id="autoBtn">▶ AUTO PLAY</button><span>Slide speed</span><input id="speed" type="range" min="2" max="12" value="5"><span id="speedText">5s</span><div class="thumbbar" id="thumbbar"></div></div><button onclick="nextScene()">NEXT ▶</button></footer>
+  </main>
+</div>
+<script>
+const scenes=[{num:1,title:'Opening Trailer',sub:'A fake product movie for Plant Level 2 C002.',cat:'night'},
+{num:2,title:'Muzzie Enters The Plant',sub:'Muzzie becomes your guide through the digital greenhouse.',cat:'entry'},
+{num:3,title:'The Living Greenhouse',sub:'A VR greenhouse where knowledge grows into working systems.',cat:'green'},
+{num:4,title:'Path of Knowledge',sub:'Follow the path: idea → data → page → product.',cat:'path'},
+{num:5,title:'Seed Ideas',sub:'Small ideas become seedlings for project intelligence.',cat:'seed'},
+{num:6,title:'Data Garden',sub:'Records are planted, connected, validated, and harvested.',cat:'data'},
+{num:7,title:'Source Systems',sub:'ECC, S/4, files, notes, reports, and lessons flow inward.',cat:'source'},
+{num:8,title:'The Datastore Cabinet',sub:'A rolling cabinet titled DATASTORE appears on the path.',cat:'cabinet'},
+{num:9,title:'Cabinet Unlock',sub:'The cabinet opens into tables, keys, mappings, and rules.',cat:'cabinetOpen'},
+{num:10,title:'Drag to Build',sub:'Muzzie drags the datastore into a webpage being created.',cat:'drag'},
+{num:11,title:'Webpage Canvas',sub:'The page starts as a blank canvas, then becomes a live app.',cat:'web'},
+{num:12,title:'VR Overlay',sub:'VR labels show what each product area will become.',cat:'vr'},
+{num:13,title:'Data Streams',sub:'Animated streams show data moving safely inside the box.',cat:'stream'},
+{num:14,title:'Material Master Grove',sub:'Material-number objects branch across the landscape.',cat:'material'},
+{num:15,title:'BP Orchard',sub:'Business partners bloom into clean roles and extensions.',cat:'bp'},
+{num:16,title:'Finance RtR House',sub:'Record-to-Report work gets its own greenhouse room.',cat:'finance'},
+{num:17,title:'EWM / MM Hub',sub:'Warehouse, material, and purchasing lanes connect.',cat:'hub'},
+{num:18,title:'Pegging Path',sub:'Pegging paths show demand, supply, WBS, and exceptions.',cat:'pegging'},
+{num:19,title:'Exception Pond',sub:'Exceptions surface as issues before migration cutover.',cat:'exception'},
+{num:20,title:'WBS Bridge',sub:'Group WBS mapping crosses a bridge into target logic.',cat:'bridge'},
+{num:21,title:'Validation Dome',sub:'Checks are staged before any load is trusted.',cat:'validate'},
+{num:22,title:'Load Program Station',sub:'Load programs move only relevant records forward.',cat:'load'},
+{num:23,title:'Reports Wall',sub:'Reports compare source, target, removed, and already loaded.',cat:'report'},
+{num:24,title:'Lessons Tree',sub:'Every defect becomes a future lesson on the tree.',cat:'lesson'},
+{num:25,title:'Risk Garden',sub:'Risks are visible before they surprise the project.',cat:'risk'},
+{num:26,title:'Defect Butterfly House',sub:'Defects are caught, classified, and turned into action.',cat:'defect'},
+{num:27,title:'Timeline Walk',sub:'The timeline turns work into a guided migration movie.',cat:'timeline'},
+{num:28,title:'Power Engine Core',sub:'The POWER engine coordinates people, objects, work, evidence, and results.',cat:'power'},
+{num:29,title:'AI Assistant Fountain',sub:'AI helps ask better questions, not just make pretty screens.',cat:'ai'},
+{num:30,title:'Voice Input Gate',sub:'Voice can become notes, learning, tasks, and records.',cat:'voice'},
+{num:31,title:'Audio Narration Bay',sub:'A place to add narration, music, and scene audio.',cat:'audio'},
+{num:32,title:'Project Cabinet Shelf',sub:'Each cabinet is a product module waiting to be opened.',cat:'shelf'},
+{num:33,title:'Document Vines',sub:'Documents hang like vines connected to the right object.',cat:'docs'},
+{num:34,title:'Team Avatar Ring',sub:'People join the same greenhouse from different views.',cat:'team'},
+{num:35,title:'Executive Balcony',sub:'Executives see status, risk, progress, and next decisions.',cat:'exec'},
+{num:36,title:'Customer Demo Path',sub:'A customer can walk the solution instead of reading slides.',cat:'demo'},
+{num:37,title:'Private Data Box',sub:'Sensitive data stays boxed, filtered, and controlled.',cat:'private'},
+{num:38,title:'Remove / Report Both Sides',sub:'Removed records and kept records are both reported.',cat:'remove'},
+{num:39,title:'Already Loaded Mirror',sub:'Loaded data is mirrored against what still needs action.',cat:'mirror'},
+{num:40,title:'Future Zone',sub:'The future zone shows what Plant Level 3 could become.',cat:'future'},
+{num:41,title:'Training Theater',sub:'Training becomes a guided walkthrough, not a static deck.',cat:'training'},
+{num:42,title:'Greenhouse Map',sub:'The map shows every room, flow, and dependency.',cat:'map'},
+{num:43,title:'Product View',sub:'This is the product view: a platform, not a one-off file.',cat:'product'},
+{num:44,title:'Sales Pitch Scene',sub:'The pitch: turn project complexity into guided intelligence.',cat:'pitch'},
+{num:45,title:'Movie Mode',sub:'Movie mode lets the demo run by itself.',cat:'movie'},
+{num:46,title:'Investor Walkthrough',sub:'Investor view: product, proof, workflow, and story.',cat:'investor'},
+{num:47,title:'Build More Cabinets',sub:'New cabinets can be added for new SAP objects or projects.',cat:'build'},
+{num:48,title:'Launch Board',sub:'Launch board shows what is ready, blocked, or next.',cat:'launch'},
+{num:49,title:'Wrap-Up Garden',sub:'The greenhouse closes with knowledge still growing.',cat:'wrap'},
+{num:50,title:'Next Steps Forward',sub:'Next: connect audio, add real screenshots, and package C003.',cat:'next'}];
+let current=0, timer=null;
+const speechLines=[
+"Hi Bud — I’m Mother Nature Muzzie. Let’s grow this product.",
+"Follow the path. Every idea can grow into a page, a movie, or a VR room.",
+"This datastore cabinet carries the roots: facts, evidence, and relationships.",
+"Now I’m dragging the cabinet into the webpage they’re creating.",
+"The webpage becomes the product front door.",
+"VR makes the whole project understandable before anyone opens a spreadsheet.",
+"Audio can narrate each room like a real demo movie.",
+"This is why it feels like a product, not just a file."
+];
+function $(id){return document.getElementById(id)}
+function renderList(){ $('sceneList').innerHTML=scenes.map((s,i)=>`<button class="scene-btn ${i===current?'active':''}" onclick="go(${i})">${String(s.num).padStart(2,'0')} · ${s.title}</button>`).join(''); $('thumbbar').innerHTML=scenes.slice(Math.max(0,current-5),Math.min(50,current+6)).map((s)=>`<div onclick="go(${s.num-1})" class="thumb ${s.num-1===current?'active':''}">${s.num}</div>`).join(''); }
+function render(){ const s=scenes[current]; $('sceneTitle').textContent=String(s.num).padStart(2,'0')+'. '+s.title; $('sceneSub').textContent=s.sub; $('sceneNumber').textContent=s.num; $('bg').className='bg '+s.cat; $('speech').textContent=speechLines[current%speechLines.length]; $('holoText').textContent=s.sub; document.body.className='scene-'+s.cat; $('stage').className='stage scene-'+s.cat; $('cabinet').style.display = (current>=6 && current<=38) ? 'block':'none'; $('webpage').style.display = (current>=8 && current<=47) ? 'block':'none'; $('pointer').style.display = (current%3===0 || current>=8) ? 'block':'none'; renderList(); }
+function go(i){ current=(i+scenes.length)%scenes.length; render(); }
+function nextScene(){ go(current+1); } function prevScene(){ go(current-1); }
+function toggleAuto(){ if(timer){ clearInterval(timer); timer=null; $('autoBtn').textContent='▶ AUTO PLAY'; } else { timer=setInterval(nextScene, Number($('speed').value)*1000); $('autoBtn').textContent='❚❚ PAUSE'; } }
+$('speed').addEventListener('input',e=>{ $('speedText').textContent=e.target.value+'s'; if(timer){ clearInterval(timer); timer=setInterval(nextScene, Number(e.target.value)*1000); } });
+function speakScene(){ speechSynthesis.cancel(); const s=scenes[current]; const text = s.title + '. ' + s.sub + ' ' + $('speech').textContent; const u=new SpeechSynthesisUtterance(text); u.rate=.92; u.pitch=1.08; speechSynthesis.speak(u); }
+function tick(){ $('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}); } setInterval(tick,1000); tick(); render();
+</script>
+</body>
+</html>
